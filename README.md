@@ -5,7 +5,9 @@ buttons (call, text, email, save contact), an opt-in "share the bag's
 location" button and a message form. Every scan is logged to a Google Sheet
 and emailed to the owner.
 
-Live at `https://home.esemay.com/luggage-tags/?t=<tag id>` (GitHub Pages).
+Live at `https://home.esemay.com/luggage-tags/?t=<tag id>`. GitHub Pages serves
+the `gh-pages` branch, which `.github/workflows/publish.yml` copies from
+`main` on every push. Only ever edit `main`.
 
 ## How it fits together
 

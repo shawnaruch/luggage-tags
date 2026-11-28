@@ -1,0 +1,21 @@
+name: Publish to GitHub Pages
+
+# Pages serves the gh-pages branch. Keep it identical to main so editing main
+# is all that's ever needed.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git push --force origin HEAD:gh-pages
