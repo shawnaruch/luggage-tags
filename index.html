@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Found My Bag?</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f4f2; --surface: #fcfcfb; --text: #0b0b0b; --text-2: #52514e;
+  --border: rgba(11,11,11,0.10); --accent: #2a78d6; --accent-text: #ffffff;
+  --btn: #ecebe7;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg: #111110; --surface: #1a1a19; --text: #f0efec;
+    --text-2: #c3c2b7; --border: rgba(255,255,255,0.10); --accent: #3987e5;
+    --btn: #262624; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 480px; margin: 0 auto; padding: 32px 16px 48px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 22px; }
+.eyebrow { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); margin: 0 0 6px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.01em; }
+.lead { color: var(--text-2); margin: 0 0 24px; }
+.actions { display: grid; gap: 10px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 54px; padding: 12px 16px; border-radius: 12px; text-decoration: none;
+  font-weight: 600; font-size: 17px; background: var(--btn); color: var(--text); }
+.btn.primary { background: var(--accent); color: var(--accent-text); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+dl { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--border); }
+dt { font-size: 13px; color: var(--text-2); margin-top: 12px; }
+dd { margin: 2px 0 0; font-size: 18px; word-break: break-word; }
+.note { margin: 22px 0 0; font-size: 15px; color: var(--text-2); }
+.hidden, .loading .needs-data { display: none !important; }
+.section { margin-top: 16px; }
+h2 { font-size: 20px; margin: 0 0 4px; }
+.sub { color: var(--text-2); margin: 0 0 16px; font-size: 15px; }
+button.btn { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
+form { margin-top: 20px; display: grid; gap: 6px; }
+label { font-size: 14px; color: var(--text-2); margin-top: 6px; }
+.opt { font-size: 13px; }
+input, textarea { font: inherit; font-size: 17px; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 10px; padding: 12px; width: 100%; }
+textarea { resize: vertical; }
+form .btn { margin-top: 10px; }
+.status { margin: 8px 0 0; font-size: 15px; color: var(--text-2); min-height: 1px; }
+.status:empty { display: none; }
+.privacy { font-size: 13px; color: var(--text-2); margin: 20px 4px 0; }
+</style>
+</head>
+<body>
+<main class="loading">
+  <div class="card">
+    <p class="eyebrow">Found this bag?</p>
+    <h1 id="headline">Loading…</h1>
+    <p class="lead" id="lead"></p>
+    <button class="btn primary hidden" type="button" id="retry" onclick="location.reload()">Try again</button>
+
+    <div class="actions needs-data">
+      <a class="btn primary" id="call">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span>Call</span>
+      </a>
+      <a class="btn" id="text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Send a text</span>
+      </a>
+      <a class="btn" id="email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        <span>Email</span>
+      </a>
+      <a class="btn" id="save">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+        <span>Save contact</span>
+      </a>
+    </div>
+
+    <dl id="details" class="needs-data"></dl>
+    <p class="note needs-data" id="note"></p>
+  </div>
+
+  <div class="card section needs-data" id="helpCard">
+    <h2>Can't call right now?</h2>
+    <p class="sub">Share where the bag is, or leave a quick message. It goes straight to the owner.</p>
+
+    <button class="btn" type="button" id="shareLoc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Share the bag's location</span>
+    </button>
+    <p class="status" id="locStatus" role="status"></p>
+
+    <form id="msgForm">
+      <label for="fName">Your name <span class="opt">(optional)</span></label>
+      <input id="fName" name="name" autocomplete="name" maxlength="100">
+      <label for="fContact">Phone or email to reach you <span class="opt">(optional)</span></label>
+      <input id="fContact" name="contact" autocomplete="tel" maxlength="150">
+      <label for="fMsg">Message</label>
+      <textarea id="fMsg" name="message" rows="3" maxlength="800" required
+        placeholder="e.g. Left it with the baggage office at Gate 12"></textarea>
+      <button class="btn primary" type="submit">Send message</button>
+      <p class="status" id="msgStatus" role="status"></p>
+    </form>
+  </div>
+
+  <p class="privacy">Visits to this page are logged (time, approximate area from your
+  network, device type) so the owner knows the tag was scanned. Exact location is only
+  shared if you tap the button above.</p>
+</main>
+
+<script>
+/* ===== CONTACT INFO =====================================================
+   Contact details are NOT in this file. They live in the private "Tags" tab
+   of the Google Sheet and the backend (Google Apps Script, see
+   apps-script/Code.gs) returns only the one tag whose ID is in the URL:
+     home.esemay.com/luggage-tags/?t=<random id>
+   Tag IDs are random so they can't be guessed from one another.
+   ====================================================================== */
+const BACKEND_URL = "";
+const TAG_ID = (new URLSearchParams(location.search).get("t") || "").trim().toLowerCase();
+
+const tagReady = (async function () {
+  const $ = id => document.getElementById(id);
+  const hide = id => $(id).classList.add("hidden");
+  const main = document.querySelector("main");
+  const fail = (h, l, retry) => {
+    $("headline").textContent = h;
+    $("lead").textContent = l;
+    if (retry) $("retry").classList.remove("hidden");
+    return null;
+  };
+
+  if (!TAG_ID || !/^[a-z0-9-]{1,40}$/.test(TAG_ID) || !BACKEND_URL) {
+    return fail("Scan the QR code on the tag.", "Scanning the luggage tag's QR code shows how to reach the owner.");
+  }
+
+  let c;
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 15000);
+    const r = await fetch(`${BACKEND_URL}?t=${encodeURIComponent(TAG_ID)}`, { signal: ctl.signal });
+    clearTimeout(timer);
+    c = await r.json();
+  } catch (e) {
+    return fail("Couldn't load the owner's details.", "Check your connection and try again.", true);
+  }
+  if (!c || !c.found) {
+    return fail("This tag isn't active.", "The QR code may be old or mistyped. If you found a bag, please hand it to the airline or venue's lost and found.");
+  }
+
+  const first = (c.name || "the owner").split(" ")[0];
+  const pretty = p => {
+    const d = p.replace(/\D/g, "");
+    if (d.length === 11 && d[0] === "1") return `(${d.slice(1,4)}) ${d.slice(4,7)}-${d.slice(7)}`;
+    if (d.length === 10) return `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
+    return p;
+  };
+  const tel = p => p.replace(/[^\d+]/g, "");
+  const smsBody = encodeURIComponent(`Hi ${first}, I found your bag. `);
+
+  $("headline").textContent = c.name ? `This bag belongs to ${c.name}.` : "Thank you for helping.";
+  $("lead").textContent = `Please get in touch so ${first} can get it back. ${c.reward}`.trim();
+
+  if (c.phone) {
+    $("call").href = `tel:${tel(c.phone)}`;
+    $("text").href = `sms:${tel(c.phone)}?&body=${smsBody}`;
+  } else { hide("call"); hide("text"); }
+
+  if (c.email) {
+    $("email").href = `mailto:${c.email}?subject=${encodeURIComponent("I found your bag")}`;
+  } else hide("email");
+
+  if (c.phone || c.email) {
+    const vcard = [
+      "BEGIN:VCARD", "VERSION:3.0", `FN:${c.name || "Bag owner"}`,
+      c.phone && `TEL;TYPE=CELL:${tel(c.phone)}`,
+      c.email && `EMAIL:${c.email}`,
+      "NOTE:Owner of a bag with this luggage tag", "END:VCARD"
+    ].filter(Boolean).join("\r\n");
+    $("save").href = URL.createObjectURL(new Blob([vcard], { type: "text/vcard" }));
+    $("save").download = `${(c.name || "bag-owner").replace(/\s+/g, "-")}.vcf`;
+  } else hide("save");
+
+  const esc = v => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const rows = [
+    ["Name", c.name],
+    ["Phone", c.phone && pretty(c.phone)],
+    ["Email", c.email],
+    ["Bag", c.bag],
+    [c.altLabel || "Backup contact", c.altPhone && pretty(c.altPhone)]
+  ].filter(r => r[1]);
+  $("details").innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+
+  if (c.note) $("note").textContent = c.note; else hide("note");
+  main.classList.remove("loading");
+  return c;
+})();
+</script>
+
+<script>
+/* ===== SCAN LOGGING =====================================================
+   Sends scan events to the same backend, which writes them to the "Scans"
+   tab of the Google Sheet and emails the owner.
+   Open this page once with ?owner on the end to stop your own phone from
+   being logged (?owner=off to undo).
+   ====================================================================== */
+const LOG_URL = BACKEND_URL;
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  const q = new URLSearchParams(location.search);
+  if (q.has("owner")) store.set("lt_owner", q.get("owner") === "off" ? "" : "1");
+  const isOwner = store.get("lt_owner") === "1";
+  const enabled = !!LOG_URL && !isOwner;
+  if (!LOG_URL) $("helpCard").classList.add("hidden");
+  if (isOwner && LOG_URL) document.querySelector(".privacy").textContent =
+    "Owner mode: visits from this browser are not logged. Open with ?owner=off to test logging.";
+
+  // Anonymous per-browser id, so repeat scans from the same phone group together.
+  let vid = store.get("lt_vid");
+  if (!vid) { vid = Math.random().toString(36).slice(2, 10); store.set("lt_vid", vid); }
+  const visitNo = (parseInt(store.get("lt_visits") || "0", 10) || 0) + (enabled ? 1 : 0);
+  if (enabled) store.set("lt_visits", String(visitNo));
+
+  const ua = navigator.userAgent;
+  const device = (() => {
+    const os = /iPhone|iPad/.test(ua) ? (ua.match(/iPhone|iPad/)[0] + " iOS " + ((ua.match(/OS (\d+[_\d]*)/) || [])[1] || "").replace(/_/g, "."))
+      : /Android/.test(ua) ? "Android " + ((ua.match(/Android ([\d.]+)/) || [])[1] || "") + " " + ((ua.match(/; ([^;)]+) Build/) || [])[1] || "")
+      : /Mac OS X/.test(ua) ? "Mac" : /Windows/.test(ua) ? "Windows" : /Linux/.test(ua) ? "Linux" : "Other";
+    const br = /CriOS|Chrome/.test(ua) && !/Edg/.test(ua) ? "Chrome" : /Edg/.test(ua) ? "Edge"
+      : /FxiOS|Firefox/.test(ua) ? "Firefox" : /Safari/.test(ua) ? "Safari" : "";
+    return (os + " · " + br).trim();
+  })();
+
+  const base = {
+    k: "lt1", tag: TAG_ID, vid, visitNo, device, ua,
+    langs: (navigator.languages || [navigator.language]).join(", "),
+    tz: (Intl.DateTimeFormat().resolvedOptions().timeZone) || "",
+    localTime: new Date().toString().replace(/ \(.*\)$/, ""),
+    screen: `${screen.width}x${screen.height} @${window.devicePixelRatio || 1}x`,
+    ref: document.referrer, page: location.href
+  };
+
+  const withTimeout = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r("timeout"), ms))]);
+  const getJSON = url => withTimeout(fetch(url).then(r => { if (!r.ok) throw r.status; return r.json(); }), 3500);
+
+  // Approximate location from the visitor's network (city-level, not GPS).
+  const geo = getJSON("https://ipapi.co/json/").then(g => {
+    if (g.error) throw g.reason;
+    return { ip: g.ip, city: g.city, region: g.region, country: g.country_name,
+             postal: g.postal, isp: g.org, ipLat: g.latitude, ipLon: g.longitude };
+  }).catch(() => getJSON("https://ipwho.is/").then(g => ({
+    ip: g.ip, city: g.city, region: g.region, country: g.country, postal: g.postal,
+    isp: g.connection && (g.connection.isp || g.connection.org), ipLat: g.latitude, ipLon: g.longitude
+  }))).catch(() => ({}));
+
+  let geoNow = {};
+  geo.then(g => { geoNow = g; });
+
+  function send(event, extra) {
+    if (!enabled) return Promise.resolve();
+    const body = JSON.stringify(Object.assign({}, base, geoNow, extra || {}, { event }));
+    if (navigator.sendBeacon && navigator.sendBeacon(LOG_URL, new Blob([body], { type: "text/plain" }))) {
+      return Promise.resolve();
+    }
+    return fetch(LOG_URL, { method: "POST", mode: "no-cors", keepalive: true,
+      headers: { "Content-Type": "text/plain" }, body }).catch(() => {});
+  }
+
+  // 1. The scan itself (waits briefly for the network location).
+  geo.then(() => send("visit"));
+
+  // 2. Which contact button they used.
+  ["call", "text", "email", "save"].forEach(id =>
+    $(id).addEventListener("click", () => send(id)));
+
+  // 3. Opt-in precise location.
+  $("shareLoc").addEventListener("click", () => {
+    const st = $("locStatus");
+    if (!navigator.geolocation) { st.textContent = "Your browser can't share location. A message works too."; return; }
+    st.textContent = "Getting location…";
+    navigator.geolocation.getCurrentPosition(p => {
+      send("location", { gpsLat: p.coords.latitude.toFixed(6), gpsLon: p.coords.longitude.toFixed(6),
+                         gpsAcc: Math.round(p.coords.accuracy) });
+      st.textContent = "Location sent. Thank you!";
+      $("shareLoc").disabled = true;
+    }, err => {
+      st.textContent = err.code === 1 ? "Location permission was declined. You can still send a message below."
+                                      : "Couldn't get a location fix. You can still send a message below.";
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  });
+
+  // 4. Message form.
+  $("msgForm").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const f = ev.target;
+    const el = f.elements;
+    send("message", { finderName: el.name.value.trim(), finderContact: el.contact.value.trim(),
+                      message: el.message.value.trim() });
+    $("msgStatus").textContent = "Message sent. Thank you for helping!";
+    f.querySelector("button").disabled = true;
+  });
+})();
+</script>
+</body>
+</html>
