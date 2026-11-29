@@ -119,7 +119,7 @@ form .btn { margin-top: 10px; }
      home.esemay.com/luggage-tags/?t=<random id>
    Tag IDs are random so they can't be guessed from one another.
    ====================================================================== */
-const BACKEND_URL = "";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbxzhr2j0PO57kpoFkfiMxGalMQtOQZ3-_RXHWX2xVXxp4PwUXvf7mbM-lec3ctu3Wc6/exec";
 const TAG_ID = (new URLSearchParams(location.search).get("t") || "").trim().toLowerCase();
 
 const tagReady = (async function () {
