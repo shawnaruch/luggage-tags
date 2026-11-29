@@ -137,7 +137,7 @@ const tagReady = (async function () {
     return fail("Scan the QR code on the tag.", "Scanning the luggage tag's QR code shows how to reach the owner.");
   }
   if (!BACKEND_URL) {
-    return fail("This tag is still being set up.", "If you found a bag, please hand it to the airline or venue's lost and found. You can still leave a message below.");
+    return fail("This tag is still being set up.", "If you found a bag, please hand it to the airline or venue's lost and found.");
   }
 
   let c;
