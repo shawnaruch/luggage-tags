@@ -22,6 +22,13 @@ The page reads the tag ID from the URL and asks the backend for that one
 tag's public fields. Tag IDs are 8 random characters, so one tag can't be
 used to find another.
 
+## Checking that everything works
+
+Open `https://home.esemay.com/luggage-tags/test.html` on any phone. It checks
+the backend URL, the deployed code version, sheet access, tag lookups, scan
+logging and the location lookup, and says how to fix anything that fails.
+It uses the fake tag `zztest01` (keep that row in the Tags tab).
+
 ## Common tasks
 
 **Change someone's contact info:** edit their row in the Tags tab. Live within

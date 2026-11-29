@@ -9,6 +9,8 @@
  * To change a contact, edit its row in the Tags tab; no code changes needed.
  */
 
+const VERSION = "2026-11-29.1"; // test.html checks this to spot an outdated deployment
+const TEST_TAG = "zztest01";     // fake tag used by test.html
 const SHEET_ID = "1VM9RSgbu68NEfC28Lu0Xmycxf5MI7Z5fGFoZKRjuPlI";
 const SCANS = "Scans";
 const TAGS = "Tags";
@@ -23,6 +25,17 @@ const PUBLIC_FIELDS = {
 };
 
 function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.diag) {
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    return json({ ok: true, version: VERSION,
+      tagsTab: !!ss.getSheetByName(TAGS), scansTab: !!ss.getSheetByName(SCANS) });
+  }
+  if (p.ping) {
+    const nonce = String(p.ping);
+    if (!/^[a-z0-9]{6,32}$/.test(nonce)) return json({ logged: false });
+    return json({ logged: CacheService.getScriptCache().get("ping:" + nonce) === "1" });
+  }
   const id = String((e && e.parameter && e.parameter.t) || "").trim().toLowerCase();
   const tag = id && /^[a-z0-9-]{1,40}$/.test(id) ? findTag(id) : null;
   if (!tag) return json({ found: false });
@@ -95,12 +108,24 @@ function doPost(e) {
       "Page": d.page,
     };
     sh.appendRow(headers.map(h => clean(values[h])));
+    if (d.event === "test" && /^[a-z0-9]{6,32}$/.test(String(d.nonce || ""))) {
+      CacheService.getScriptCache().put("ping:" + d.nonce, "1", 600);
+    }
   } finally {
     lock.releaseLock();
   }
   // Only alert for real tags, so random junk posts can't spam your inbox.
-  if (tag && EMAIL_ON.includes(d.event)) notify(d, tag, label);
+  if (tag && EMAIL_ON.includes(d.event) && allowTestMail(id)) notify(d, tag, label);
   return text("ok");
+}
+
+// The test tag is public (it's in test.html), so cap its alerts at one per 10 minutes.
+function allowTestMail(id) {
+  if (id !== TEST_TAG) return true;
+  const c = CacheService.getScriptCache();
+  if (c.get("testmail")) return false;
+  c.put("testmail", "1", 600);
+  return true;
 }
 
 function clean(v) {
